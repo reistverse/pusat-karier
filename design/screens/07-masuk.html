@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Portal — Pusat Karier &amp; Alumni Universitas Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="833c60aa8572eaaf===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F5B700',
+        'on-accent': '#261A00',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'warning': '#B88900',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#00373B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F54',
+        'light-on-primary-container': '#E0F7F9',
+        'light-secondary': '#795900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEBF14',
+        'light-on-secondary-container': '#261A00',
+        'light-tertiary': '#4D260A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#683C1E',
+        'light-on-tertiary-container': '#FFEDE5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#191C1C',
+        'light-surface': '#F8FAF9',
+        'light-surface-dim': '#D9DADA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#EDEEEE',
+        'light-surface-container-high': '#E7E8E8',
+        'light-surface-container-highest': '#E1E3E3',
+        'light-on-surface': '#191C1C',
+        'light-surface-variant': '#DBE4E5',
+        'light-on-surface-variant': '#404849',
+        'light-outline': '#707979',
+        'light-outline-variant': '#BFC8C9',
+        'light-inverse-surface': '#2E3131',
+        'light-inverse-on-surface': '#EFF1F1',
+        'light-inverse-primary': '#97D0D6',
+        'dark-primary': '#97D0D6',
+        'dark-on-primary': '#00363A',
+        'dark-primary-container': '#0B4F54',
+        'dark-on-primary-container': '#E0F7F9',
+        'dark-secondary': '#FFD889',
+        'dark-on-secondary': '#402D00',
+        'dark-secondary-container': '#F5B700',
+        'dark-on-secondary-container': '#261A00',
+        'dark-tertiary': '#F9B991',
+        'dark-on-tertiary': '#4D260A',
+        'dark-tertiary-container': '#683C1E',
+        'dark-on-tertiary-container': '#FFEDE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111414',
+        'dark-on-background': '#E1E3E3',
+        'dark-surface': '#111414',
+        'dark-surface-dim': '#111414',
+        'dark-surface-bright': '#373A3A',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#191C1C',
+        'dark-surface-container': '#1D2020',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#323535',
+        'dark-on-surface': '#E1E3E3',
+        'dark-surface-variant': '#404849',
+        'dark-on-surface-variant': '#BFC8C9',
+        'dark-outline': '#899293',
+        'dark-outline-variant': '#404849',
+        'dark-inverse-surface': '#E1E3E3',
+        'dark-inverse-on-surface': '#2E3131',
+        'dark-inverse-primary': '#2C676C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+    <!-- Brand Panel (Deep Teal) -->
+    <section class="lg:col-span-5 bg-light-primary text-light-on-primary p-6 lg:p-12 flex flex-col justify-between gap-8">
+      <div class="flex items-center justify-between">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center font-headline text-title-md">PKA</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary leading-tight" data-design-text-token="title-md">Pusat Karier &amp; Alumni</span>
+            <span class="font-body text-label-sm text-light-on-primary-container leading-tight" data-design-text-token="label-sm">Universitas Nusantara</span>
+          </div>
+        </a>
+        <a href="../beranda/Beranda.html" class="font-body text-label-md text-accent hover:underline" data-design-text-token="label-md">Kembali ke Beranda</a>
+      </div>
+
+      <div class="flex flex-col gap-4 max-w-md">
+        <span class="self-start px-3 py-1 rounded-full bg-light-primary-container text-accent font-body text-label-md" data-design-text-token="label-md">Akses Terpadu Kampus</span>
+        <h1 class="font-headline text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">
+          Satu Akun untuk Peluang Karier &amp; Jejaring Alumni
+        </h1>
+        <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+          Masuk menggunakan email institusi atau NIM untuk melamar lowongan mitra kampus, mengisi tracer study, dan terhubung dengan mentor alumni.
+        </p>
+      </div>
+
+      <p class="hidden lg:block font-body text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">
+        © 2026 Pusat Karier &amp; Alumni Universitas Nusantara
+      </p>
+    </section>
+
+    <!-- Auth Form Card -->
+    <section class="lg:col-span-7 flex items-center justify-center p-4 sm:p-8 lg:p-12 bg-light-surface">
+      <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 sm:p-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Masuk ke Portal</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Gunakan akun institusi atau Single Sign-On kampus.</p>
+        </div>
+
+        <form action="../beranda/Beranda.html" class="flex flex-col gap-4">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Email Institusi atau NIM</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">person</span>
+              <input type="text" required placeholder="nama@unusantara.ac.id atau NIM" class="w-full rounded border border-light-outline bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-accent focus:outline-none">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Kata Sandi</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full rounded border border-light-outline bg-light-surface-container-lowest pl-10 pr-10 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-accent focus:outline-none">
+              <button id="toggle-pwd" type="button" aria-label="Tampilkan kata sandi" class="absolute right-3 text-light-on-surface-variant hover:text-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              <input type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-accent">
+              <span>Ingat saya</span>
+            </label>
+            <a href="#" class="font-body text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Lupa kata sandi?</a>
+          </div>
+
+          <button type="submit" data-component-id="button-accent" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-accent text-on-accent font-body text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Masuk ke Portal</span>
+          </button>
+        </form>
+
+        <div class="relative flex items-center justify-center">
+          <span class="border-t border-light-outline-variant w-full"></span>
+          <span class="bg-light-surface-container-lowest px-3 font-body text-label-sm text-light-on-surface-variant shrink-0" data-design-text-token="label-sm">atau</span>
+          <span class="border-t border-light-outline-variant w-full"></span>
+        </div>
+
+        <a href="../admin/Admin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-body text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span data-design-text-token="label-lg">Masuk dengan SSO Kampus</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('toggle-pwd');
+      var pwd = document.getElementById('login-password');
+      if (toggle && pwd) {
+        toggle.addEventListener('click', function () {
+          pwd.type = pwd.type === 'password' ? 'text' : 'password';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
