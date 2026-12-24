@@ -1,0 +1,1 @@
+Baca AGENTS.md dan docs/PRD.md. Periksa migration, login, role, CRUD admin, dan modul lowongan serta alumni terhadap PRD. Jalankan php artisan test, perbaiki yang gagal, dan jelaskan alur kodenya kepadaku.

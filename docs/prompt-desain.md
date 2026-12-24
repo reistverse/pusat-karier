@@ -1,0 +1,1 @@
+Desain portal "Pusat Karier dan Alumni" perguruan tinggi berdasarkan docs/PRD.md: beranda (hero dengan pencarian lowongan), berita, pengumuman, lowongan, detail lowongan, direktori alumni, login, admin. Warna teal tua dengan aksen kuning. Responsif 360 px dan 1366 px.

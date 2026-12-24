@@ -1,0 +1,1 @@
+Baca AGENTS.md, docs/PRD.md, dan design/. Sesuaikan tampilan view publik di resources/views dengan desain Stitch tanpa mengubah route dan data. Pastikan rapi di 360 px dan 1366 px. Jelaskan perubahanmu.
