@@ -1,7 +1,15 @@
 {
-  "functions": { "api/index.php": { "runtime": "vercel-php@0.9.0" } },
-  "outputDirectory": "public",
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index.php" }],
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.9.0"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.php"
+    }
+  ],
   "env": {
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_EVENTS_CACHE": "/tmp/events.php",
