@@ -6,6 +6,51 @@
 @source '../**/*.js';
 
 @theme {
+    /* Tipografi sesuai design/DESIGN.md */
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Mulish', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Palet warna Stitch Pusat Karier & Alumni */
+    --color-pka-primary: #00373B;
+    --color-pka-primary-container: #0B4F54;
+    --color-pka-on-primary-container: #E0F7F9;
+    --color-pka-accent: #F5B700;
+    --color-pka-accent-hover: #FEBF14;
+    --color-pka-on-accent: #261A00;
+    --color-pka-secondary: #795900;
+
+    --color-pka-surface: #F8FAF9;
+    --color-pka-surface-low: #F2F4F4;
+    --color-pka-surface-variant: #DBE4E5;
+    --color-pka-border: #BFC8C9;
+    --color-pka-outline: #707979;
+    --color-pka-ink: #191C1C;
+    --color-pka-muted: #404849;
+
+    --color-pka-success: #146C43;
+    --color-pka-error: #BA1A1A;
+    --color-pka-error-bg: #FFDAD6;
+    --color-pka-error-ink: #93000A;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-pka-surface);
+        color: var(--color-pka-ink);
+        overflow-x: clip;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+    }
+}
+
+[x-cloak] {
+    display: none !important;
 }
