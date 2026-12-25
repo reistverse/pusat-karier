@@ -1,58 +1,127 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Pusat Karier dan Alumni
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal web untuk menghubungkan mahasiswa, lulusan, dan alumni dengan informasi lowongan kerja, berita karier, pengumuman resmi, profil lembaga, serta direktori alumni dalam satu aplikasi terpadu. Spesifikasi produk mengacu pada [`docs/PRD.md`](docs/PRD.md).
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Publik**
+  - Beranda (`/`) dengan hero & pencarian lowongan, ringkasan konten, pengumuman terbaru, sambutan, visi-misi, program studi, dan fasilitas.
+  - Daftar & pencarian: Berita (`/berita`), Pengumuman (`/pengumuman`), Lowongan (`/lowongan`), dan Direktori Alumni (`/alumni`).
+  - Halaman detail dengan slug unik untuk berita, pengumuman, dan lowongan.
+  - Privasi data: direktori alumni publik **tidak** menampilkan kontak pribadi.
+- **Admin (`/admin/{module}`)**
+  - Autentikasi sesi (`/login`, `/logout`).
+  - CRUD terpusat untuk 8 modul yang diatur di [`config/modules.php`](config/modules.php): `posts`, `announcements`, `jobs`, `alumni`, `study_programs`, `facilities`, `settings`, dan `users`.
+  - Pembatasan hak akses via middleware `EnsureModuleAccess`:
+    - `admin`: seluruh modul.
+    - `editor`: `posts` (Berita), `announcements` (Pengumuman), dan `jobs` (Lowongan). Mengakses modul khusus admin seperti `/admin/users` mengembalikan HTTP `403`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Stack & Arsitektur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Lapisan | Teknologi / Referensi |
+|---|---|
+| Backend | PHP (`^8.3` di `composer.json`; dependensi terpasang membutuhkan PHP `>= 8.4.1`), `laravel/framework` (`^13.0` di `composer.json`, terkunci `v13.49.0` di `composer.lock`), `league/flysystem-aws-s3-v3` (`^3.35`) |
+| Frontend | Blade, Tailwind CSS v4 (`@tailwindcss/vite`), Alpine.js (`^3.17.6`), Vite (`^7.0.7`) dengan keluaran build di `public/build` |
+| Desain | Sistem desain dan referensi layar hasil ekspor Google Stitch di folder [`design/`](design/) (`DESIGN.md`, `design-system.json`, `components/`, `screens/`) |
+| Database (Lokal) | MySQL |
+| Database (Online) | PostgreSQL (Supabase) |
+| Storage (Lokal) | Disk `public` (`storage/app/public` ditautkan ke `public/storage`) |
+| Storage (Online) | Bucket S3 publik bernama `karier` di Supabase Storage |
+| Konfigurasi CRUD | [`config/modules.php`](config/modules.php) mengatur model, label, izin `editor`, dan aturan validasi tiap modul |
+| Pengujian | PHPUnit (`^12.5.12`) dengan 5 *feature test* di [`tests/Feature/PortalTest.php`](tests/Feature/PortalTest.php) |
 
-## Learning Laravel
+### Struktur Direktori Penting
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- `app/Http/Controllers/` — `PublicController`, `AdminController`, `AuthController`.
+- `app/Http/Middleware/EnsureModuleAccess.php` — otorisasi akses modul berdasarkan `role`.
+- `config/modules.php` — definisi tunggal modul CRUD admin.
+- `resources/views/` — view Blade publik, autentikasi, panel admin, dan paginasi kustom (`vendor/pagination/tailwind.blade.php`).
+- `resources/css/app.css` & `resources/js/app.js` — token tema Tailwind v4 dan inisialisasi Alpine.js.
+- `design/` — dokumentasi sistem desain, komponen HTML kanonik, dan ekspor layar Stitch.
+- `api/index.php` & `vercel.json` — titik masuk dan konfigurasi serverless untuk Vercel.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Cara Menjalankan Lokal
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Prasyarat
 
-## Agentic Development
+- PHP 8.4 (pada Windows dengan Laragon, contoh: `C:\laragon\bin\php\php-8.4.26-Win32-vs17-x64\php.exe`)
+- Composer
+- Node.js & npm
+- MySQL (buat database kosong, misalnya `pusat_karier`)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+> Jika terminal masih memakai PHP versi lama dari `PATH` (misalnya XAMPP PHP 8.2), jalankan perintah melalui terminal Laragon atau panggil biner PHP 8.4 secara eksplisit.
+
+### Langkah Instalasi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Salin `.env.example` menjadi `.env`, lalu sesuaikan variabel lingkungan lokal berikut (jangan commit `.env`):
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pusat_karier
+DB_USERNAME=root
+DB_PASSWORD=
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+FILESYSTEM_DISK=public
+QUEUE_CONNECTION=sync
+SEED_PASSWORD=<isi-password-pilihan-anda>
+```
 
-## Code of Conduct
+Setelah `.env` siap, jalankan:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan key:generate
+php artisan storage:link
+php artisan migrate:fresh --seed
+npm run build
+php artisan serve
+```
 
-## Security Vulnerabilities
+Untuk pengembangan UI dengan *hot reload*, jalankan `npm run dev` di terminal terpisah.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Pengujian
 
-## License
+```bash
+php artisan test
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Rangkaian tes di `tests/Feature/PortalTest.php` memverifikasi pembatasan akses `editor` di `/admin/users`, redirect tamu ke `/login`, pembuatan slug unik lowongan, validasi form kosong, dan akses halaman publik.
+
+## Akun Seed Uji
+
+`DatabaseSeeder` membuat dua akun awal menggunakan nilai environment variable `SEED_PASSWORD` (jika tidak diisi, seeder memakai fallback bawaan yang wajib segera diganti):
+
+| Email | Role | Akses Modul Admin |
+|---|---|---|
+| `admin@karier.test` | `admin` | Semua modul (`posts`, `announcements`, `jobs`, `alumni`, `study_programs`, `facilities`, `settings`, `users`) |
+| `editor@karier.test` | `editor` | `posts`, `announcements`, `jobs` |
+
+Jangan pernah menulis atau meng-commit nilai `SEED_PASSWORD`, `APP_KEY`, kredensial database, maupun kunci S3 asli ke repositori.
+
+## Catatan Deploy (GitHub → Vercel)
+
+Repositori sudah menyertakan [`vercel.json`](vercel.json) dan [`api/index.php`](api/index.php) dengan runtime `vercel-php@0.9.0`, `outputDirectory: public`, serta konfigurasi cache/view di `/tmp`, `SESSION_DRIVER=cookie`, `CACHE_STORE=array`, `LOG_CHANNEL=stderr`, dan `QUEUE_CONNECTION=sync`.
+
+Langkah ringkas deploy:
+
+1. **Siapkan Supabase**
+   - Gunakan database PostgreSQL Supabase.
+   - Buat bucket publik bernama `karier` dan S3 access key; matikan Data API bila tidak digunakan.
+2. **Migrasi & seed database online**
+   - Jalankan `php artisan migrate --seed` dengan konfigurasi koneksi Supabase (dan `SEED_PASSWORD` yang kuat).
+   - Setelah selesai, kembalikan `.env` lokal ke MySQL untuk pengembangan sehari-hari.
+3. **Siapkan aset build Vite**
+   - Saat ini `/public/build` tercantum di `.gitignore`. Karena runtime serverless Vercel PHP tidak selalu menjalankan `npm run build`, hapus `/public/build` dari `.gitignore`, jalankan `npm run build`, lalu commit dan push ke GitHub.
+4. **Deploy di Vercel**
+   - Import repositori GitHub ke proyek Vercel.
+   - Isi Environment Variables langsung di dashboard Vercel (mengacu pada daftar kunci di `env-online.txt` tanpa menaruh nilai rahasia di repositori):
+     - Aplikasi: `APP_ENV`, `APP_DEBUG`, `APP_KEY`, `APP_URL`
+     - Database Supabase: `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE`
+     - Storage S3 Supabase: `FILESYSTEM_DISK`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_URL`, `AWS_USE_PATH_STYLE_ENDPOINT`
+   - Pastikan nilai `APP_KEY`, password database, dan kunci S3 dikelola hanya di Vercel / `.env` lokal yang diabaikan Git.
